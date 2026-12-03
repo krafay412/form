@@ -1,0 +1,27 @@
+{
+  "name": "local-google-form-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node demo.mjs",
+    "install-browser": "node install-browser.mjs",
+    "setup": "node setup.mjs",
+    "drive": "node setup-drive.mjs",
+    "signin": "node run.mjs --signin",
+    "start": "node run.mjs",
+    "form": "node run.mjs",
+    "wait": "node run.mjs --wait-open",
+    "preview": "node run.mjs --fill-only",
+    "check": "node run.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "export": "node package-share.mjs",
+    "test-form": "node run.mjs --test-form https://docs.google.com/forms/d/e/1FAIpQLSeNjhG4n3toSdtCF6rB6a3-o2xhs38hHQKFZ9mRs580GTPlYg/viewform"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

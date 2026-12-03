@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+private/
+exports/
+*.pdf
+*.log
+*.exe
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+demo-preview.png

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"><title>Choose PDF</title></head><body style="background:white;padding:22px 24px">
+<div role="tablist"><button role="tab" aria-selected="true" class="text-button">Upload</button></div>
+<p>Select your combined PDF. It stays in this browser.</p>
+<input id="file" type="file" accept="application/pdf,.pdf" aria-label="Choose PDF">
+<p id="error" role="alert" class="required"></p>
+<button id="upload" class="primary" type="button" disabled>Upload</button>
+<script>
+const file = document.querySelector('#file');
+const upload = document.querySelector('#upload');
+file.addEventListener('change', async () => {
+  upload.disabled = true;
+  document.querySelector('#error').textContent = '';
+  const selected = file.files[0];
+  if (!selected) return;
+  if (!selected.name.toLowerCase().endsWith('.pdf') || selected.size > 10000000 || !selected.size || new TextDecoder().decode(await selected.slice(0, 5).arrayBuffer()) !== '%PDF-') {
+    document.querySelector('#error').textContent = 'Choose a valid PDF under 10 MB.';
+    return;
+  }
+  setTimeout(() => { upload.disabled = false; }, 500);
+});
+upload.addEventListener('click', () => {
+  const selected = file.files[0];
+  if (!selected || upload.disabled) return;
+  parent.postMessage({ type: 'demo-pdf', name: selected.name, size: selected.size }, location.origin);
+});
+</script></body></html>

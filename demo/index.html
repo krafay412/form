@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tour registration — Local demo</title><link rel="stylesheet" href="/style.css"><script src="/demo.js" defer></script></head>
+<body><main>
+  <div class="demo-note"><strong>LOCAL PRACTICE FORM</strong><span>Runs on your computer. No registration or seat is booked.</span></div>
+  <header class="card intro"><h1>DECS Annual Tour 2027</h1><p>Registration rehearsal</p><p class="muted">Practice the same fields and combined PDF attachment before the real link arrives.</p><hr><p class="required">* Indicates required question</p></header>
+  <form id="registration" novalidate>
+    <div role="list">
+      <section class="card" role="listitem"><h2 id="name-title">Student Name <span>*</span></h2><p>Enter your full name (Same as CNIC)</p><input aria-labelledby="name-title" name="studentName" type="text" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card" role="listitem"><h2 id="id-title">NU Student ID <span>*</span></h2><p>Enter your University ID.</p><input aria-labelledby="id-title" name="studentId" type="text" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card" role="listitem"><h2 id="cnic-title">CNIC Number <span>*</span></h2><p>Format: 12345-1234567-1</p><input aria-labelledby="cnic-title" name="cnic" type="text" pattern="[0-9]{5}-[0-9]{7}-[0-9]" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card" role="listitem"><h2 id="mobile-title">Student Mobile Number <span>*</span></h2><p>Enter your personal mobile number.</p><input aria-labelledby="mobile-title" name="mobile" type="tel" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card" role="listitem"><h2 id="email-title">Email Address <span>*</span></h2><p>Enter your active email address.</p><input aria-labelledby="email-title" name="email" type="email" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card" role="listitem"><h2 id="guardian-title">Parent/Guardian Contact Number <span>*</span></h2><p>Enter your parent/guardian's contact number.</p><input aria-labelledby="guardian-title" name="guardianMobile" type="tel" placeholder="Your answer" required autocomplete="off"></section>
+      <section class="card undertaking" role="listitem"><h2>Undertaking: DECS Annual Tour 2027 <span>*</span></h2><p>I hereby confirm that my participation in the DECS Annual Tour 2027 is entirely voluntary and based on my own free will and personal choice. I willingly accept responsibility for my decision to participate in this tour. I acknowledge that DECS and the University shall not be held responsible for any unforeseen incidents, circumstances, or issues that may arise during the tour.</p><label class="radio"><input type="radio" name="undertaking" value="yes" required> Yes</label></section>
+      <section class="card upload-card" role="listitem"><h2>Upload the following documents as ONE combined PDF file: <span>*</span></h2><p>Duly Signed Parent/Guardian Consent Form</p><p>Student's CNIC</p><p>Parent/Guardian's CNIC</p><p><strong>Important Instructions:</strong></p><p>Combine all three documents into a single PDF file.</p><p>Only PDF files are accepted.</p><p>Maximum file size: 10 MB. Max. number of files: 1.</p><p class="muted small">Practice attachment only. Your PDF will not be sent to a server.</p><button class="outline" id="add-file" type="button">＋ Add file</button><div id="attachment" hidden><span id="filename"></span><button id="remove-file" type="button" class="text-button">Remove</button></div><p id="upload-progress" role="progressbar" aria-label="Attaching PDF" hidden>Attaching PDF…</p></section>
+    </div>
+    <p id="form-error" class="required" role="alert" hidden></p>
+    <div class="actions"><button class="primary" type="submit">Submit</button><button class="text-button" type="reset">Clear form</button></div>
+  </form>
+  <footer>Local demo · This is a practice page, unaffiliated with Google Forms or DECS.</footer>
+</main>
+<div id="picker-dialog" role="dialog" aria-modal="true" aria-label="Upload file" hidden><div class="picker-panel"><div class="picker-heading"><h2>Upload file</h2><button id="cancel-picker" type="button" class="text-button">Cancel</button></div><iframe title="PDF upload picker" id="picker-frame"></iframe></div></div>
+</body></html>
